@@ -1,129 +1,163 @@
-Quiz CLI
+# Quiz CLI
 
-An interactive command-line quiz game for learning and reviewing JavaScript, Node.js, and general programming concepts. Choose a topic, answer multiple-choice questions, and review your score and any incorrect answers.
+An interactive command-line quiz game for practicing JavaScript, Node.js, and general programming concepts. Choose a category and quiz length, answer multiple-choice questions, and review your score and incorrect answers.
 
-Key features
+## Key features
 
-• Three quiz categories: JavaScript Basics, Node.js Fundamentals, and General Programming.
-• Choose to answer all questions or select a supported quiz length.
-• Questions are shuffled for each quiz.
-• Immediate feedback, with explanations when provided in the question data.
-• Progress indicator and end-of-quiz score.
-• Review of incorrect answers.
-• Optional replay without restarting the program.
-• Colored terminal output using built-in ANSI escape codes.
+- Three categories: JavaScript Basics, Node.js Fundamentals, and General Programming.
+- Choose all questions, three questions, or five questions when the category has enough questions.
+- Shuffled question order for each quiz.
+- Immediate answer feedback and explanations when provided in the question data.
+- Question progress display and a final score and percentage.
+- Review of incorrect answers.
+- Option to play again without restarting the application.
+- Terminal styling using built-in ANSI escape codes.
 
-Technology stack
+Each category currently contains five questions. The three-question option takes the first three questions in that category’s data and then shuffles them; it does not randomly choose three from all five.
 
-• Node.js with ES modules.
-• JavaScript for application logic.
-• JSON for quiz questions and category data.
-• Node.js built-in modules: node:fs/promises, node:path, node:url, and node:readline.
+## Technology stack
 
-The application has no external package dependencies.
+- JavaScript running on Node.js.
+- ES modules.
+- JSON for category and question data.
+- Node.js built-in modules: `node:fs/promises`, `node:path`, `node:url`, and `node:readline`.
+- No external package dependencies.
 
-Prerequisites
+## Project structure
 
-• Node.js 18 or newer.
-• A terminal capable of running interactive command-line programs.
-
-Check your Node.js version:
-
-node --version
-
-Installation and setup
-
-The Node.js application is in the repository’s test-app/ directory. Run its commands from that directory:
-
-cd test-app
-
-No dependency installation is required because the project uses only Node.js built-in modules. You can run npm install if desired to initialize npm metadata locally, but there are no external packages to install.
-
-Running the application
-
-From test-app/, start the quiz with:
-
-npm start
-
-The equivalent direct command is:
-
-node index.js
-
-The application displays a category menu. Enter the number beside your choice, then choose the number of questions when prompted. Enter answers by their displayed numbers. The game provides feedback after each response and shows your results when the quiz is complete.
-
-When asked whether you want to play again, enter y to start another quiz or n to finish.
-
-Application functionality and usage
-
-The quiz data is loaded from data/questions.json when the program starts. Each category contains a name and a list of questions. A question includes its text, answer options, the zero-based index of the correct option, and optionally an explanation.
-
-The available categories are:
-
-Category	Topic
-JavaScript Basics	JavaScript syntax and behavior
-Node.js Fundamentals	Node.js concepts and tools
-General Programming	Programming concepts and terminology
-
-Each category currently contains five questions. The application offers all questions, three questions, or five questions where the category has enough questions. Selected questions are shuffled before they are presented. For the three-question option, the application takes the first three entries in the category data and then shuffles those questions.
-
-During a quiz, the application displays a progress bar, question number, and answer choices. It reports whether each answer is correct, shows an explanation if the data provides one, and displays the final score and percentage at the end. Incorrect responses are listed for review.
-
-To add or change quiz content, edit test-app/data/questions.json, following the existing category and question structure. The answer value is an index into the question’s options array, starting at 0.
-
-Tests
-
-The package.json defines this test command:
-
-npm test
-
-It runs Node.js’s built-in test runner using node --test. No test files were present in the inspected repository files, so there is no project test suite documented here.
-
-Project directory structure
-
+```text
 .
 ├── README.md
 └── test-app/
-    ├── package.json
-    ├── index.js
     ├── data/
     │   └── questions.json
-    └── src/
-        ├── colors.js
-        ├── input.js
-        └── quiz.js
+    ├── src/
+    │   ├── colors.js
+    │   ├── input.js
+    │   └── quiz.js
+    ├── index.js
+    └── package.json
+```
 
-Path	Responsibility
-README.md	Repository-level documentation.
-test-app/package.json	Application metadata, Node.js version requirement, module type, and npm scripts.
-test-app/index.js	Application entry point; loads quiz data, runs the interactive menu and quiz loop, and handles errors.
-test-app/data/questions.json	Category definitions and question content.
-test-app/src/input.js	Readline interface and reusable prompts for choices, confirmation, and continuing.
-test-app/src/quiz.js	Quiz state, question shuffling, answer evaluation, progress display, and results summary.
-test-app/src/colors.js	Terminal text styling using ANSI escape codes.
+| Path | Responsibility |
+| --- | --- |
+| `test-app/package.json` | Application metadata, ES module setting, Node.js requirement, and npm scripts. |
+| `test-app/index.js` | Entry point. Loads quiz data, runs the interactive category and question-count menus, manages the quiz/replay loop, and handles errors. |
+| `test-app/data/questions.json` | Category definitions and question content, including answer indexes and optional explanations. |
+| `test-app/src/quiz.js` | Quiz state, question shuffling, answer evaluation, progress display, scoring, and incorrect-answer review. |
+| `test-app/src/input.js` | Readline interface and prompts for selections, replay confirmation, and continuing. |
+| `test-app/src/colors.js` | Terminal text styling using ANSI escape codes. |
 
-Dependencies and npm scripts
+## Prerequisites
 
-There are no external package dependencies. The application relies on Node.js built-in modules.
+- Node.js 18 or newer.
+- A terminal that supports interactive command-line input.
 
-The package metadata declares the project as an ES-module package with "type": "module" and requires Node.js >=18.0.0.
+Check your Node.js version:
 
-Script	Command	Description
-npm start	node index.js	Starts the interactive quiz.
-npm test	node --test	Invokes the Node.js built-in test runner.
+```sh
+node --version
+```
 
-Troubleshooting
+## Installation and setup
 
-• Node.js version error or unsupported syntax: Verify that Node.js 18 or newer is installed with node --version.
-• Cannot find package.json or npm script: Run npm start and npm test from the test-app/ directory.
-• Quiz data cannot be loaded: Confirm that test-app/data/questions.json exists and contains valid JSON.
-• A menu choice is rejected: Enter a number within the range shown by the prompt.
-• Terminal colors or symbols appear incorrectly: The output uses ANSI escape codes and Unicode characters; display quality depends on terminal support.
+Run the application commands from the `test-app/` directory:
 
-Known limitations
+```sh
+cd test-app
+```
 
-• Questions are stored locally in a JSON file; there is no remote data source or API.
-• Each category currently has five questions.
-• The three-question option uses the first three questions in the category’s data before shuffling; it does not randomly sample three from the full category.
-• The test script invokes Node.js’s test runner, but no test files were present in the inspected repository files.
-• No separate build or deployment process is defined in the inspected project files.
-• The package metadata declares the license as MIT; no separate license file was present in the inspected file listing.
+No dependency installation is needed: the application uses only Node.js built-in modules.
+
+## Environment configuration
+
+No environment variables or separate environment configuration files are identified in the project.
+
+## Running the application
+
+From `test-app/`, start the quiz with:
+
+```sh
+npm start
+```
+
+Alternatively, run the entry point directly:
+
+```sh
+node index.js
+```
+
+The application prompts you to choose a category and question count. Enter the number corresponding to an option, then enter the number of your answer for each question. After the quiz, review your score and any incorrect answers. When asked whether you want to play again, enter `y` or `n`.
+
+## Quiz data
+
+Quiz content is loaded from `test-app/data/questions.json`. It currently defines:
+
+- **JavaScript Basics** — JavaScript syntax and behavior.
+- **Node.js Fundamentals** — Node.js concepts and tools.
+- **General Programming** — programming concepts and terminology.
+
+Each category currently contains five questions. A question has a prompt, an array of answer options, the zero-based index of the correct option, and optionally an explanation. For example:
+
+```json
+{
+  "question": "What keyword is used to declare a constant in JavaScript?",
+  "options": ["var", "let", "const", "define"],
+  "answer": 2,
+  "explanation": "The 'const' keyword declares a block-scoped constant that cannot be reassigned."
+}
+```
+
+To add or change quiz content, edit the JSON file and follow its existing category and question structure. The `answer` value must be a zero-based index into the `options` array.
+
+## Dependencies and scripts
+
+The package is configured as an ES-module project with `"type": "module"` and requires Node.js `>=18.0.0`. It declares no external package dependencies.
+
+| Command | Script | Description |
+| --- | --- | --- |
+| `npm start` | `node index.js` | Starts the interactive quiz. |
+| `npm test` | `node --test` | Invokes Node.js’s built-in test runner. |
+
+## Testing
+
+Run the configured test command from `test-app/`:
+
+```sh
+npm test
+```
+
+No test files were present in the inspected repository structure, so a project test suite was not identified.
+
+## Build and deployment
+
+No separate build or deployment process is defined in the inspected project files. Run the application directly with Node.js.
+
+## Troubleshooting
+
+- **Node.js version or syntax issue:** Confirm that Node.js 18 or newer is installed with `node --version`.
+- **`package.json` or npm script not found:** Run the command from the `test-app/` directory.
+- **Quiz data cannot be loaded:** Check that `test-app/data/questions.json` exists and contains valid JSON.
+- **A menu choice is rejected:** Enter a number within the range shown by the prompt.
+- **Colors or symbols display incorrectly:** The output uses ANSI escape codes and Unicode characters; rendering depends on terminal support.
+
+## Known limitations
+
+- Questions are stored locally in JSON; there is no remote data source or API.
+- Each category currently contains five questions.
+- The three-question option uses the first three questions in the category data before shuffling.
+- The test script invokes Node.js’s test runner, but no test files were present in the inspected repository structure.
+- No separate build or deployment process was identified.
+- `package.json` declares the MIT license; no separate license file was present in the inspected file listing.
+
+## Contributing
+
+No contribution guidelines were present in the inspected repository files. When proposing changes, keep quiz data in the existing JSON structure and run the available `npm test` command from `test-app/`.
+
+---
+
+### Documentation validation
+
+Inspected the repository’s `README.md`, `test-app/package.json`, `test-app/index.js`, `test-app/data/questions.json`, and all three files under `test-app/src/`. The repository listing contained only those files and directories.
+
+Technologies identified: JavaScript, Node.js 18+, ES modules, JSON, and Node.js built-in modules. This README documents the verified setup, scripts, quiz behavior, data format, and module responsibilities. No files were unavailable in the inspected listing. No environment configuration, external dependencies, API, build/deployment process, or test files were identified.
